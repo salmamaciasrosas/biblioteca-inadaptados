@@ -1,0 +1,3 @@
+from basedatos import crear_base_si_no_existe
+
+crear_base_si_no_existe()
