@@ -64,7 +64,6 @@ def ver_libro(libro_id: int, sesion: Session = Depends(obtener_sesion)):
     except LibroNoEncontradoError as error:
         raise HTTPException(status_code=404, detail=str(error))
 
-
 @app.post("/libros", response_model=LibroLeer, status_code=201)
 def crear_libro(
     datos: LibroCrear,
