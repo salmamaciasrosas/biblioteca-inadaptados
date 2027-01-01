@@ -2,7 +2,7 @@
 #
 # Se levanta con:  uvicorn api:app --reload
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
@@ -47,9 +47,12 @@ def login(
 
 @app.get("/libros", response_model=list[LibroLeer])
 def listar_libros(
-    autor_id: int | None = None, sesion: Session = Depends(obtener_sesion)
+    autor_id: int | None = None,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=10, ge=1, le=100),
+    sesion: Session = Depends(obtener_sesion),
 ):
-    return Catalogo(sesion).listar_libros(autor_id)
+    return Catalogo(sesion).listar_libros(autor_id, skip, limit)
 
 
 @app.get("/libros/{libro_id}", response_model=LibroLeer)

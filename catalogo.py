@@ -12,11 +12,14 @@ class Catalogo:
         self._sesion.commit()
         return libro
 
-    def listar_libros(self, autor_id=None):
+    def listar_libros(self, autor_id=None, skip=0, limit=None):
         consulta = self._sesion.query(Libro)
         if autor_id is not None:
             consulta = consulta.filter_by(autor_id=autor_id)
-        return consulta.order_by(Libro.id).all()
+        consulta = consulta.order_by(Libro.id).offset(skip)
+        if limit is not None:
+            consulta = consulta.limit(limit)
+        return consulta.all()
 
     def buscar(self, libro_id):
         libro = self._sesion.get(Libro, libro_id)
