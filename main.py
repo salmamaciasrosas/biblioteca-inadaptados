@@ -3,7 +3,8 @@ from datetime import date, timedelta
 from basedatos import Sesion
 from catalogo import Catalogo
 from excepciones import LibroNoEncontradoError
-from modelos import Autor, Editorial, Prestamo, Usuario
+from modelos import Autor, Bibliotecario, Editorial, Prestamo, Usuario
+from seguridad import hashear
 
 sesion = Sesion()
 
@@ -57,5 +58,24 @@ for libro in rulfo.libros:
 
 for libro in catalogo.listar_libros():
     print(libro.mostrar())
+
+sesion.add_all(
+    [
+        Bibliotecario(
+            nombre="Ximena Ruvalcaba",
+            turno="matutino",
+            correo="ximena@inadaptados.mx",
+            contrasena_hash=hashear("contrasena-de-ximena"),
+        ),
+        Bibliotecario(
+            nombre="Emiliano Rangel",
+            turno="vespertino",
+            correo="emiliano@inadaptados.mx",
+            contrasena_hash=hashear("contrasena-de-emiliano"),
+        ),
+    ]
+)
+sesion.commit()
+print("Bibliotecarios de acceso:", sesion.query(Bibliotecario).count())
 
 sesion.close()

@@ -70,3 +70,8 @@ class EditorialLeer(BaseModel):
 
     id: int
     nombre: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

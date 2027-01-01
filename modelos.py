@@ -94,3 +94,16 @@ class Prestamo(Base):
 
     def __repr__(self):
         return f"<Prestamo usuario={self.usuario_id} libro={self.libro_id}>"
+
+
+class Bibliotecario(Base):
+    __tablename__ = "bibliotecarios"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nombre: Mapped[str] = mapped_column(String(100))
+    turno: Mapped[str] = mapped_column(String(20))
+    correo: Mapped[str] = mapped_column(String(120), unique=True)
+    contrasena_hash: Mapped[str] = mapped_column(String(80))
+
+    def __repr__(self):
+        return f"<Bibliotecario {self.id}: {self.correo}>"
