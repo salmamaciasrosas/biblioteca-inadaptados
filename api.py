@@ -1,3 +1,16 @@
+# Biblioteca Inadaptados v8 · la API endurecida
+# Se levanta con: uvicorn api:app --reload   (contra PostgreSQL local, base biblioteca_sprint6)
+#
+# DEUDAS DECLARADAS (están mal a propósito y tienen fecha de pago):
+# 1. La clave con la que se firman los tokens (CLAVE_SECRETA en seguridad.py) está escrita dentro
+#    del código y viaja al repositorio. Cualquiera que lo lea podría firmar tokens. Se corrige en el
+#    Sprint 7 sacándola a un archivo .env que no se sube.
+# 2. La suite de pruebas (test_api.py) corre contra la misma base con la que trabajo, no contra una
+#    base aparte solo para pruebas. Por eso necesita la receta antes de correr y una fixture que
+#    borre lo que crean las pruebas. La base aparte llega en el Cuatrimestre 3.
+#
+# Protegido con token: las 9 rutas que escriben (alta, cambio y borrado de libros, autores y
+# editoriales). Abierto: las que solo leen, porque consultar el catálogo no cambia nada.
 # api.py · Reto 1.2 · Regina pide un libro que nadie dio de alta nunca
 #
 # Se levanta con:  uvicorn api:app --reload
@@ -63,6 +76,7 @@ def ver_libro(libro_id: int, sesion: Session = Depends(obtener_sesion)):
         return Catalogo(sesion).buscar(libro_id)
     except LibroNoEncontradoError as error:
         raise HTTPException(status_code=404, detail=str(error))
+
 
 @app.post("/libros", response_model=LibroLeer, status_code=201)
 def crear_libro(
